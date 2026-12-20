@@ -2,4 +2,4 @@
 
 This course works from the
 [docker-cloud-sandboxes-demo](https://github.com/ajeetraina/docker-cloud-sandboxes-demo)
-repository, which lesson 2 clones next to this file. Nothing else is needed here.
+repository, which you clone in the lessons. Nothing else is needed in this folder.
