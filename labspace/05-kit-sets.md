@@ -79,6 +79,8 @@ Your team can now start it with one name, with no `--kit` flag:
 sbx run $DOCKERHUB_USER/web-tester:1.0.0 --name team-test --kit-arg site=example.com
 ```
 
+Remove it when you are done, with `sbx rm --force team-test`.
+
 > A new version of the Playwright kit does not change the set. Publish the kit with a new
 > tag, change line 20, change the version of the set, and publish the set again.
 

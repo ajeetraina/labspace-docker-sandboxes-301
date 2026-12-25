@@ -26,6 +26,9 @@ sbx --cloud policy allow network --sandbox web-demo example.com
 sbx --cloud exec web-demo bash -lc "playwright screenshot https://example.com /tmp/page.png"
 ```
 
+> A cloud sandbox can take a few minutes to pick up a new rule. If a result is not what you
+> expect, wait a little and run the command again.
+
 ## 2. Deny the same site
 
 ```bash no-run-button
