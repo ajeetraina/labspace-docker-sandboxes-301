@@ -1,12 +1,14 @@
 schemaVersion: "1"
-name: dhi-cloud
-agent: dhi-codex
+name: web-cloud
+agent: web-tester
 args:
   namespace:
     required: true
-    description: Docker Hub namespace that holds dhi-codex
+    description: Docker Hub name that holds web-tester
 kits:
-  - docker.io/${{ env.args.namespace }}/dhi-codex:1.0.0
+  - source: docker.io/${{ env.args.namespace }}/web-tester:1.0.0
+    args:
+      site: example.com
 sandboxOptions:
-  cpus: 1
-  memory: 2g
+  cpus: 2
+  memory: 4g

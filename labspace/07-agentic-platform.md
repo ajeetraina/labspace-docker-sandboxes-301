@@ -44,35 +44,22 @@ Runner and the MCP Gateway itself — the whole platform composes.
 ## Clean up — the golden rule
 
 Cloud compute means you can run **many** agents in parallel. The one discipline
-that keeps the bill sane: **tear everything down.** A running box bills. Remove
-the DHI box from lesson 3:
+that keeps the bill sane: **tear everything down.** A running box bills. Each
+lesson removed what it made. If you skipped one of those steps, this removes the rest (an
+error here means it is already gone):
 
 ```bash no-run-button
-sbx rm --force codex-dhi-demo --cloud
+sbx rm --force web-test-cloud web-demo web-cloud --cloud || true
 ```
 
-…the one from the last lesson, if you did not remove it there:
-
-```bash no-run-button no-test
-sbx rm --force dhi-cloud --cloud
-```
-
-…the local one `sbx env` made in lesson 6 (with the secrets it provisioned). Run this from
-the demo repo folder, `docker-cloud-sandboxes-demo/agent-cli/codex-dhi`:
+And the screenshots:
 
 ```bash no-run-button
-cd ../docker-cloud-sandboxes-demo/agent-cli/codex-dhi
-sbx env rm --force dhi-mixin
+rm -f hello.png page.png
 ```
 
-…and the local sandbox from lesson 1 (`move` stopped it but kept it):
-
-```bash no-run-button
-sbx rm --force my-project
-```
-
-The two kits you pushed stay on Docker Hub. Delete `dhi-mixin` and `dhi-codex` there if
-you do not need them.
+The kits you pushed stay on Docker Hub. Delete `my-playwright` and `web-tester` there if you
+do not need them.
 
 Then confirm nothing is left running in the cloud:
 
@@ -80,17 +67,16 @@ Then confirm nothing is left running in the cloud:
 sbx ls --cloud
 ```
 
-(`sbx prune` cleans up stopped *local* sandboxes; cloud teardown is `rm` by name —
-exactly what `teardown.sh` does.) Bring-up and teardown are a pair; never do one
-without the other.
+(`sbx prune` cleans up stopped *local* sandboxes; cloud teardown is `rm` by name.)
 
 ## 🎉 That's 301 — and the ladder
 
-You went from the mental model (101) to authoring kits (201) to running them in
-the cloud inside Docker's agentic platform (301). Same box, all the way up.
+In 101 an agent made a web page in a sandbox. In 201 you gave it a browser and read the kit
+line by line. In 301 you joined the kit with Claude Code, published it and ran it in the
+cloud from one file. A good next step is a small mixin for one tool your team uses every
+day.
 
-Docs: [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) ·
-[demo repo](https://github.com/ajeetraina/docker-cloud-sandboxes-demo).
+Docs: [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/).
 
 Press **Ctrl+C** in the terminal where you ran `start-labspace.sh` to stop the
 Labspace.

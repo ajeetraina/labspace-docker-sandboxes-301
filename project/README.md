@@ -1,9 +1,6 @@
 # Docker Sandboxes 301 workspace
 
-- `dhi-mixin/`: a short copy of the DHI mixin, to read line by line and publish.
-- `dhi-codex/`: a kit set that joins Codex and the DHI mixin.
+- `my-playwright/`: the Playwright kit from 201.
+- `web-tester/`: a kit set that joins Claude Code and the Playwright kit.
 - `cloud/`: an environment file for a cloud sandbox.
-
-The other lessons use the
-[docker-cloud-sandboxes-demo](https://github.com/ajeetraina/docker-cloud-sandboxes-demo)
-repository, which you clone in the lessons.
+- `hello.html`: a small page to take a screenshot of.
