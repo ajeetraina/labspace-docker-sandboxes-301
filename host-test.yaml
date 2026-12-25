@@ -11,8 +11,17 @@ substitute:
   - run: sbx env plan dhi-mixin
     with: export OPENAI_API_KEY=sk-test-not-real GITHUB_TOKEN=ghp-test-not-real; sbx env plan dhi-mixin
     reason: "the lesson exports the learner's real keys first (a no-test block); the test exports dummy values, so the sandbox is created with sandbox-scoped dummy secrets and Codex is never called."
+  - run: export DOCKERHUB_USER=your-dockerhub-username
+    with: export DOCKERHUB_USER=ajeetraina777
+    reason: the learner puts their own namespace here; the test pushes to the workshop's test namespace.
+  - run: sbx --cloud env create
+    with: sbx --cloud env create --force --env-arg namespace=$DOCKERHUB_USER --ttl 1h --on-timeout delete cloud/sbxenv.yaml
+    reason: env create asks for approval; --force applies the same file.
+  - run: sbx --cloud env rm
+    with: sbx --cloud env rm --force --env-arg namespace=$DOCKERHUB_USER cloud/sbxenv.yaml
+    reason: env rm asks for approval; --force removes the same environment.
 cleanup:
-  - sbx rm --force my-project-cloud codex-demo codex-dhi-demo --cloud >/dev/null 2>&1 || true
+  - sbx rm --force my-project-cloud codex-demo codex-dhi-demo dhi-cloud --cloud >/dev/null 2>&1 || true
   - sbx env rm --force dhi-mixin >/dev/null 2>&1 || true
   - sbx rm --force my-project codex-dhi-demo >/dev/null 2>&1 || true
 expect_fail:

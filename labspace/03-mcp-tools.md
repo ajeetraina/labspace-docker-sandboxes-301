@@ -36,8 +36,8 @@ same network policy you set in the last lesson.
 
 > In 201 you did this *declaratively*: a mixin kit's `lifecycle` capability can
 > run `codex mcp add …` as a startup hook, so the kit wires the tool in with no
-> manual `exec`. That's exactly what the DHI mixin in the next lesson does.
+> manual `exec`. That's exactly what the DHI mixin in the next lesson does. You will read it line by line.
 
 ----
 
-**The agent has tools.** Next: stop doing all this by hand — declare it once. →
+**The agent has tools.** Next: read the kit that does all of this for you. →

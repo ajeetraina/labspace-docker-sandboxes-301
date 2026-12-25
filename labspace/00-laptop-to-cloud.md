@@ -54,8 +54,8 @@ You want **Authentication**, **Cloud API** and **Cloud entitlement** all passing
   You clone a repo *into* it instead of bind-mounting.
 - **Sizes.** `micro` (1 vCPU/2 GB) → `xl` (16/32). You pick per sandbox.
 - **TTL + billing.** Sandboxes have a time-to-live and bill only while running. A
-  `--on-timeout` action decides what happens when the TTL lapses: `stop`,
-  `restart`, or `delete`.
+  `--on-timeout` action decides what happens when the TTL lapses: `stop` keeps the
+  files, `delete` removes them. Use `--ttl none` to run without a limit.
 
 ## Move a sandbox either way
 

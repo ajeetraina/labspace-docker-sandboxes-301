@@ -51,9 +51,17 @@ the DHI box from lesson 3:
 sbx rm --force codex-dhi-demo --cloud
 ```
 
-…the local one `sbx env` made in lesson 5 (with the secrets it provisioned):
+…the one from the last lesson, if you did not remove it there:
+
+```bash no-run-button no-test
+sbx rm --force dhi-cloud --cloud
+```
+
+…the local one `sbx env` made in lesson 6 (with the secrets it provisioned). Run this from
+the demo repo folder, `docker-cloud-sandboxes-demo/agent-cli/codex-dhi`:
 
 ```bash no-run-button
+cd ../docker-cloud-sandboxes-demo/agent-cli/codex-dhi
 sbx env rm --force dhi-mixin
 ```
 
@@ -62,6 +70,9 @@ sbx env rm --force dhi-mixin
 ```bash no-run-button
 sbx rm --force my-project
 ```
+
+The two kits you pushed stay on Docker Hub. Delete `dhi-mixin` and `dhi-codex` there if
+you do not need them.
 
 Then confirm nothing is left running in the cloud:
 

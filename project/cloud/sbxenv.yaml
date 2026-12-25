@@ -1,0 +1,12 @@
+schemaVersion: "1"
+name: dhi-cloud
+agent: dhi-codex
+args:
+  namespace:
+    required: true
+    description: Docker Hub namespace that holds dhi-codex
+kits:
+  - docker.io/${{ env.args.namespace }}/dhi-codex:1.0.0
+sandboxOptions:
+  cpus: 1
+  memory: 2g

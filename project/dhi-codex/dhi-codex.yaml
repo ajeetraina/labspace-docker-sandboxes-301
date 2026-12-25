@@ -1,0 +1,18 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: set
+displayName: Codex with Docker Hardened Images
+version: "1.0.0"
+
+args:
+  namespace:
+    required: true
+    pattern: '^[a-z0-9][a-z0-9_-]*$'
+    description: Docker Hub namespace that holds dhi-mixin
+    buildArg: KIT_NAMESPACE
+
+kits:
+  - ref: docker.io/sbx/codex:0.179.0
+  - ref: docker.io/${{ kit.args.namespace }}/dhi-mixin:1.0.0
+    args:
+      mcpUrl: https://dhi.io/mcp

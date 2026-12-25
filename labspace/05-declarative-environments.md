@@ -12,6 +12,12 @@ the `dhi.io` allow, the competitor deny, and the MCP startup hook — with an
 **`sbxenv.yaml`** that names the workload, composes the mixin, and provisions the
 secrets:
 
+Go back to the demo repo, which has the full version of the kit you just read:
+
+```bash no-run-button
+cd ../docker-cloud-sandboxes-demo/agent-cli/codex-dhi
+```
+
 ```bash no-run-button
 cat dhi-mixin/dhi-mixin.yaml
 ```
@@ -20,10 +26,9 @@ cat dhi-mixin/dhi-mixin.yaml
 grep -v '^\s*#' dhi-mixin/sbxenv.yaml | grep -v '^$'
 ```
 
-> **Local, not cloud — today.** This file mounts the project (`workspace: .`), so
-> `sbx env` runs it as a **local** sandbox. For the cloud, the demo publishes the
-> mixin and passes it to `launch.sh -k <published-ref>`. The kit — the allow, the
-> deny, the MCP hook — is identical either way.
+> **This file is for a local sandbox.** It mounts the project (`workspace: .`) and uses the
+> kit from a folder. A cloud sandbox can do neither. In lesson 9 you write a file for the
+> cloud and run it with `sbx --cloud env`.
 
 ```mermaid
 flowchart LR
@@ -70,5 +75,5 @@ sbx policy ls codex-dhi-demo
 
 ----
 
-**Reproducible, shareable, versionable.** Last stop: where this all sits — the
-Docker Agentic Platform — and cleaning up. →
+**Reproducible, shareable, versionable.** Next: what changes when the same kit runs in
+the cloud. →

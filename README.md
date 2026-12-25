@@ -21,6 +21,7 @@ instructions panel is the standard Labspace interface.
 - `ttyd`. macOS: `brew install ttyd` · Ubuntu/Debian: `sudo apt install ttyd`
 - **Docker Cloud Sandboxes access** (Docker Agentic Platform). Cloud sandboxes **bill while running**; every lesson tears down what it creates.
 - An OpenAI key or account for Codex (`sbx secret set openai --cloud`).
+- A Docker Hub account you can push to (lessons 8 and 9).
 - Docker Desktop with Model Runner and Docker Agent (last lesson).
 
 ## Start
@@ -40,12 +41,20 @@ Only one Labspace can run at a time (they share ports 3030 and 8085).
 2. Bring up an agent in the cloud
 3. Network policy, enforced at the edge
 4. Give the agent tools with MCP
-5. Declarative, reproducible environments
-6. The Docker Agentic Platform & clean up
+5. Read the DHI mixin, line by line
+6. Declarative, reproducible environments
+7. What changes in the cloud
+8. One kit for the whole team
+9. Run it in the cloud from one file
+10. The Docker Agentic Platform & clean up
 
 ## Tested
 
-Every command in the lessons was run for real, in order, on a Mac with
+> Lessons 5, 7, 8 and 9 were added after the last full run on a Mac and have not been run
+> yet. The kit files were checked with the v3 spec parser. Run the host test again to
+> refresh the report.
+
+Every command in the other lessons was run for real, in order, on a Mac with
 `labspaces/sbx/test_host.py` from the
 [docker-workshop](https://github.com/ajeetraina/docker-workshop) repo. See
 [HOST-TEST-REPORT.md](HOST-TEST-REPORT.md) for each command and its output, and

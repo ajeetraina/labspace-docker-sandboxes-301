@@ -2,8 +2,9 @@ title: Docker Sandboxes 301 — Cloud & the Agentic Platform
 description: |
   Take the same sandbox off your laptop. Move a sandbox to Docker's cloud, bring
   up a Codex agent in a cloud sandbox, enforce network policy at the edge with
-  deny rules, give the agent tools with MCP, reproduce it all from one
-  sbxenv.yaml, and see where sandboxes sit in the Docker Agentic Platform.
+  deny rules, give the agent tools with MCP, read a real v3 kit line by line,
+  join kits into a set, run it all in the cloud from one sbxenv.yaml,
+  and see where sandboxes sit in the Docker Agentic Platform.
 
 # The terminal tabs are a real terminal on your machine (ttyd, started by
 # start-labspace.sh), because sbx's microVMs can't run inside a container.
@@ -22,7 +23,15 @@ sections:
     contentPath: 02-network-policy.md
   - title: Give the agent tools with MCP
     contentPath: 03-mcp-tools.md
+  - title: Read the DHI mixin, line by line
+    contentPath: 04-read-the-dhi-mixin.md
   - title: Declarative, reproducible environments
-    contentPath: 04-declarative-environments.md
+    contentPath: 05-declarative-environments.md
+  - title: What changes in the cloud
+    contentPath: 06-what-changes-in-the-cloud.md
+  - title: One kit for the whole team
+    contentPath: 07-kit-sets.md
+  - title: Run it in the cloud from one file
+    contentPath: 08-cloud-from-one-file.md
   - title: The Docker Agentic Platform & clean up
-    contentPath: 05-agentic-platform.md
+    contentPath: 09-agentic-platform.md
