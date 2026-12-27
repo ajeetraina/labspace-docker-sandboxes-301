@@ -7,7 +7,9 @@
 
 ## 1. Read the file, line by line
 
-```bash no-run-button
+![sbxenv.yaml for the cloud](/images/sbxenv-for-the-cloud.png)
+
+```bash
 cat -n cloud/sbxenv.yaml
 ```
 
@@ -24,7 +26,7 @@ write `${{ kit.args.name }}`. In an environment file you write `${{ env.args.nam
 
 ## 2. Preview
 
-```bash no-run-button
+```bash
 sbx --cloud env plan --env-arg namespace=$DOCKERHUB_USER cloud/sbxenv.yaml
 ```
 
@@ -32,36 +34,40 @@ Nothing is created yet.
 
 ## 3. Create
 
+![Plan it, then create it](/images/plan-then-create.png)
+
 > 💸 This starts a cloud sandbox, which costs money while it runs. The time limit below
 > removes it after one hour if you forget.
 
-```bash no-run-button
+```bash
 sbx --cloud env create --env-arg namespace=$DOCKERHUB_USER --ttl 1h --on-timeout delete cloud/sbxenv.yaml
 ```
 
 Approve the plan when asked. Check the rules. You should see `example.com`, and nobody
 typed that rule. It came with the kit:
 
-```bash no-run-button
+```bash
 sbx policy ls web-cloud --cloud
 ```
 
 ## 4. Test a website from the cloud
 
+![Test a website from the cloud](/images/test-a-website-from-the-cloud.png)
+
 This is the same command as in 201, with `--cloud` added:
 
-```bash no-run-button
+```bash
 sbx --cloud exec web-cloud bash -lc "playwright screenshot https://example.com /tmp/page.png"
 ```
 
-```bash no-run-button
+```bash
 sbx --cloud cp web-cloud:/tmp/page.png ./page.png
 ls -l page.png
 ```
 
 Open `page.png`. If the page did not load, look for the rule that blocked it:
 
-```bash no-run-button
+```bash
 sbx --cloud policy log web-cloud
 ```
 
@@ -69,7 +75,7 @@ sbx --cloud policy log web-cloud
 
 Copy your screenshots first, because they are deleted with the sandbox:
 
-```bash no-run-button
+```bash
 sbx --cloud env rm --env-arg namespace=$DOCKERHUB_USER cloud/sbxenv.yaml
 ```
 

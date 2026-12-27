@@ -8,16 +8,18 @@ first you publish the mixin. Then you join it with Claude Code in a **kit set**.
 
 Set your Docker Hub name and sign in:
 
-```bash no-run-button
+```bash
 export DOCKERHUB_USER=your-dockerhub-username
 docker login
 ```
 
 ## 1. Publish the Playwright kit
 
+![Publish the kit first: a cloud sandbox takes a mixin only from a registry](/images/publish-the-kit-first.png)
+
 Already did this in 201? Then skip this step.
 
-```bash no-run-button
+```bash
 docker buildx build my-playwright -f my-playwright/my-playwright.yaml --platform linux/amd64,linux/arm64 -t $DOCKERHUB_USER/my-playwright:1.0.0 --push
 ```
 
@@ -25,7 +27,9 @@ The tag must stay the same once people use it. For a change, publish `1.0.1`.
 
 ## 2. Read the set: the first lines
 
-```bash no-run-button
+![Kit set: the first lines](/images/kit-set-first-lines.png)
+
+```bash
 cat -n web-tester/web-tester.yaml
 ```
 
@@ -41,6 +45,8 @@ In 201, args were used when the sandbox was created. `buildArg` is different. Th
 used when you build, and it is written into the published kit.
 
 ## 3. Read the set: Claude Code and Playwright
+
+![Kit set: Claude Code and Playwright](/images/kit-set-claude-code-and-playwright.png)
 
 | Lines | Part | What it does |
 |---|---|---|
@@ -60,7 +66,9 @@ The order of the list does not matter.
 
 ## 4. Publish the set
 
-```bash no-run-button
+![Publish the set](/images/publish-the-set.png)
+
+```bash
 docker buildx build web-tester -f web-tester/web-tester.yaml --platform linux/amd64,linux/arm64 --build-arg namespace=$DOCKERHUB_USER -t $DOCKERHUB_USER/web-tester:1.0.0 --push
 ```
 
@@ -69,7 +77,7 @@ says `kind: workload`, because the set has a workload in it.
 
 ## 5. Look at the result
 
-```bash no-run-button
+```bash
 sbx kit inspect docker.io/$DOCKERHUB_USER/web-tester:1.0.0
 ```
 

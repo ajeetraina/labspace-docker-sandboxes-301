@@ -25,7 +25,7 @@ These two run on your machine with Docker Desktop:
 - **Docker Model Runner** — run and serve models behind an OpenAI-compatible API.
   This is the "models" layer agents reason with:
 
-```bash no-run-button
+```bash
 docker model run ai/smollm2 "Hi"
 ```
 
@@ -34,7 +34,7 @@ docker model run ai/smollm2 "Hi"
   OCI registries. Run one from the agent catalog on the local model you just
   used — no API key needed:
 
-```bash no-run-button
+```bash
 docker agent run agentcatalog/pirate --model dmr/ai/smollm2 --exec "Say hi in one short sentence."
 ```
 
@@ -43,18 +43,20 @@ Runner and the MCP Gateway itself — the whole platform composes.
 
 ## Clean up — the golden rule
 
+![Tear down: a running cloud sandbox costs money; remove every one](/images/tear-down.png)
+
 Cloud compute means you can run **many** agents in parallel. The one discipline
 that keeps the bill sane: **tear everything down.** A running box bills. Each
 lesson removed what it made. If you skipped one of those steps, this removes the rest (an
 error here means it is already gone):
 
-```bash no-run-button
+```bash
 sbx rm --force web-test-cloud web-demo web-cloud --cloud || true
 ```
 
 And the screenshots:
 
-```bash no-run-button
+```bash
 rm -f hello.png page.png
 ```
 
@@ -63,13 +65,15 @@ do not need them.
 
 Then confirm nothing is left running in the cloud:
 
-```bash no-run-button
+```bash
 sbx ls --cloud
 ```
 
 (`sbx prune` cleans up stopped *local* sandboxes; cloud teardown is `rm` by name.)
 
 ## 🎉 That's 301 — and the ladder
+
+![The full picture: from your laptop to the cloud](/images/the-full-picture.png)
 
 In 101 an agent made a web page in a sandbox. In 201 you gave it a browser and read the kit
 line by line. In 301 you joined the kit with Claude Code, published it and ran it in the

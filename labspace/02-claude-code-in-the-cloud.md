@@ -5,16 +5,18 @@
 
 ## 1. Store the key before you create
 
+![Store the key before you create: a cloud sandbox gets its secrets when it is created](/images/store-the-key-before-you-create.png)
+
 A cloud sandbox gets its secrets when it is created. The cloud has its own secret store, so
 the key you saved in 101 is not there. Look first:
 
-```bash no-run-button
+```bash
 sbx secret ls --cloud
 ```
 
 No `anthropic` row? Store your key. It asks for the value:
 
-```bash no-run-button no-test
+```bash no-test
 sbx secret set anthropic --cloud
 ```
 
@@ -22,37 +24,41 @@ The sandbox sees a placeholder, the same as on your machine.
 
 ## 2. Start it
 
-```bash no-run-button
+![Start Claude Code with Playwright in the cloud](/images/start-claude-code-with-playwright.png)
+
+```bash
 sbx --cloud run -d claude --name web-demo --ttl 4h --kit sbx/playwright
 ```
 
 `-d` keeps it running without your terminal. `--ttl 4h` is a time limit of 4 hours. You can
 close your laptop now, and the agent keeps going.
 
-```bash no-run-button
+```bash
 sbx ls --cloud
 ```
 
-```bash no-run-button
+```bash
 sbx --cloud exec web-demo playwright --version
 ```
 
 ## 3. Copy the page in
 
+![Copy files in and out: sbx --cloud cp](/images/copy-the-screenshot-back.png)
+
 The cloud cannot see your folder. Use `sbx cp` in both directions. Sandbox paths must be
 full paths:
 
-```bash no-run-button
+```bash
 sbx --cloud cp ./hello.html web-demo:/home/agent/workspace/hello.html
 ```
 
 ## 4. Take a screenshot and copy it back
 
-```bash no-run-button
+```bash
 sbx --cloud exec web-demo bash -lc "playwright screenshot file:///home/agent/workspace/hello.html /home/agent/workspace/hello.png"
 ```
 
-```bash no-run-button
+```bash
 sbx --cloud cp web-demo:/home/agent/workspace/hello.png ./hello.png
 ls -l hello.png
 ```
@@ -61,7 +67,9 @@ Open `hello.png`. A browser in the cloud took this picture.
 
 ## 5. Join the agent, and leave
 
-```bash no-run-button
+![Attach, check, leave: the agent keeps running when you leave](/images/attach-check-leave.png)
+
+```bash
 sbx attach web-demo --cloud
 ```
 

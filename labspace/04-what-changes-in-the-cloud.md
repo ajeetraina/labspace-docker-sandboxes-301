@@ -1,11 +1,13 @@
 # What changes in the cloud
 
+![What changes in the cloud, line by line](/images/what-changes-in-the-cloud.png)
+
 > ⏱️ ~5 min · Slides: 301, steps 10 and 11. The YAML is the same. Some lines work
 > differently.
 
 This is the `my-playwright` kit you read in 201. A copy is in the `project` folder:
 
-```bash no-run-button
+```bash
 cat -n my-playwright/my-playwright.yaml
 ```
 
@@ -32,6 +34,8 @@ are not checked, so the kit does not stop other requests to that host. For cloud
 - do not count on the setup phase to close a site.
 
 ## Why the skill is optional
+
+![Why the skill is optional](/images/why-the-skill-is-optional.png)
 
 | Lines | Part | What it does |
 |---|---|---|
