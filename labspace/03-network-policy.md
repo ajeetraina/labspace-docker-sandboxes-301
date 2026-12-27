@@ -1,5 +1,7 @@
 # Deny beats allow
 
+![Deny beats allow: test the staging site, never the live shop](/images/deny-beats-allow.png)
+
 > ⏱️ ~10 min · Slides: 301, step 9. Let the agent test your staging site, never the live
 > shop.
 
@@ -18,11 +20,11 @@ flowchart LR
 
 ## 1. Allow a site
 
-```bash no-run-button
+```bash
 sbx --cloud policy allow network --sandbox web-demo example.com
 ```
 
-```bash no-run-button
+```bash
 sbx --cloud exec web-demo bash -lc "playwright screenshot https://example.com /tmp/page.png"
 ```
 
@@ -31,13 +33,13 @@ sbx --cloud exec web-demo bash -lc "playwright screenshot https://example.com /t
 
 ## 2. Deny the same site
 
-```bash no-run-button
+```bash
 sbx --cloud policy deny network --sandbox web-demo example.com
 ```
 
 Try again. `|| true` is there because this command should fail:
 
-```bash no-run-button
+```bash
 sbx --cloud exec web-demo bash -lc "playwright screenshot --timeout 15000 https://example.com /tmp/page.png" || true
 ```
 
@@ -47,7 +49,7 @@ The allow rule is still there, but the page does not load. **Deny always wins.**
 
 This is the rule you would use at work. The name is made up:
 
-```bash no-run-button
+```bash
 sbx --cloud policy deny network --sandbox web-demo shop.example.com
 ```
 
@@ -58,17 +60,17 @@ A rule for `example.com` does not cover `shop.example.com`, so write the full na
 
 ## 4. See the rules and the decisions
 
-```bash no-run-button
+```bash
 sbx policy ls web-demo --cloud
 ```
 
-```bash no-run-button
+```bash
 sbx --cloud policy log web-demo
 ```
 
 ## 5. Remove the sandbox
 
-```bash no-run-button
+```bash
 sbx rm --force web-demo --cloud
 ```
 

@@ -1,11 +1,14 @@
 # From laptop to cloud
 
+![Local or cloud: the same Playwright sandbox in two places](/images/local-or-cloud.png)
+
 > ⏱️ ~15 min · Slides: 301, steps 1 to 3 and 7. The Playwright sandbox from 201, now on
 > Docker's compute.
 
 > **How this lab works.** The **Terminal 1** and **Terminal 2** tabs are a real
 > terminal **on your own machine**, opened in the folder you cloned. Every
-> command runs there, for real. Copy each command into a terminal tab.
+> command runs there, for real. Press **Run** on a command to type it into the
+> terminal tab you have open (or copy it in yourself).
 >
 > **You need:** `sbx` signed in to a Docker account with **Cloud Sandboxes**
 > access (the Docker Agentic Platform). Cloud sandboxes **bill while they run** —
@@ -42,13 +45,17 @@ flowchart LR
 
 ## Check your cloud access
 
-```bash no-run-button
+![Check your access: sbx diagnose --cloud](/images/check-your-access.png)
+
+```bash
 sbx diagnose --cloud
 ```
 
 You want **Authentication**, **Cloud API** and **Cloud entitlement** all passing.
 
 ## What's different in the cloud
+
+![Choose a size and a time limit](/images/size-and-time-limit.png)
 
 - **Separate state.** A cloud sandbox can't mount a host workspace or use host
   hardware; its secrets, policy, ports, and lifecycle are managed in the cloud.
@@ -71,9 +78,11 @@ suggestion, not a rule.
 
 ## Move a sandbox to the cloud
 
+![Move a sandbox to the cloud: sbx move copies the sandbox filesystem](/images/move-a-sandbox-to-the-cloud.png)
+
 Make a local sandbox with the ready-made Playwright kit, as you did in 201:
 
-```bash no-run-button
+```bash
 cd project
 sbx create claude . --name web-test --kit sbx/playwright
 ```
@@ -81,7 +90,7 @@ sbx create claude . --name web-test --kit sbx/playwright
 Move it. `move` normally asks you to confirm, because your shared folder does not travel.
 `-f` skips the question:
 
-```bash no-run-button
+```bash
 sbx move web-test --to cloud --name web-test-cloud --ttl 30m -f
 ```
 
@@ -89,20 +98,20 @@ sbx move web-test --to cloud --name web-test-cloud --ttl 30m -f
 |---|---|
 | Playwright, Chromium, files in the sandbox | Your shared folder, secrets, local network rules |
 
-```bash no-run-button
+```bash
 sbx ls --cloud
 ```
 
 The browser tool moved with it:
 
-```bash no-run-button
+```bash
 sbx --cloud exec web-test-cloud playwright --version
 ```
 
 The move made a second sandbox. The local one is stopped, not deleted. Remove both, because
 a running cloud sandbox costs money:
 
-```bash no-run-button
+```bash
 sbx rm --force web-test-cloud --cloud
 sbx rm --force web-test
 ```
